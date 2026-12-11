@@ -1,11 +1,36 @@
 //----------------------------------
 // Cargar catalago desde JSON
 //----------------------------------
+const contenedor = document.getElementById('Catalago_Grid');
+const estadoCatalogo = document.getElementById('Catalago_Estado');
+const filtros = [...document.querySelectorAll('.filter-btn')];
+const categoriaInicial = new URLSearchParams(window.location.search).get('categoria');
+let catalogoCargado = false;
+
+function aplicarFiltro(boton) {
+    filtros.forEach(filtro => {
+        const activo = filtro === boton;
+        filtro.classList.toggle('active', activo);
+        filtro.setAttribute('aria-pressed', String(activo));
+    });
+
+    if (!catalogoCargado) return;
+
+    const categoria = boton.dataset.categoria;
+    let visibles = 0;
+    for (const tarjeta of contenedor.children) {
+        tarjeta.hidden = categoria !== 'all' && tarjeta.dataset.cat !== categoria;
+        if (!tarjeta.hidden) visibles += 1;
+    }
+
+    estadoCatalogo.textContent = visibles ? '' : 'Por ahora no hay diseños en esta categoría.';
+}
+
 async function cargarCatalogo(){
-    const contenedor = document.getElementById('Catalago_Grid');
+    estadoCatalogo.textContent = 'Cargando catálogo…';
 
     try{
-        const respuesta = await fetch('/FRONTEND/data/catalog.json');
+        const respuesta = await fetch('data/catalog.json');
 
         if(!respuesta.ok){
             throw new Error('No se pudo cargar el catalogo');
@@ -13,8 +38,11 @@ async function cargarCatalogo(){
 
         const datos = await respuesta.json();
 
-        //Limpiar el catalago
-        contenedor.innerHTML = '';
+        if (!Array.isArray(datos?.catalago)) {
+            throw new Error('Formato de catálogo inválido');
+        }
+
+        const tarjetas = document.createDocumentFragment();
 
         //Clases CSS correspondientes a cada vista previa de invitacion
         const classPreview = {
@@ -32,12 +60,12 @@ async function cargarCatalogo(){
 
             //Crear tarjeta para cada invitacion
             const tarjeta = document.createElement('div');
-            tarjeta.className = 'Catalago_Item fade-in';
+            tarjeta.className = 'Catalago_Item';
             tarjeta.dataset.cat = invitacion.categoria;
 
             //Vista Previa de la invitacion
             const preview = document.createElement('div');
-            preview.className = classPreview[invitacion.preview];
+            preview.className = classPreview[invitacion.preview] || classPreview[invitacion.categoria] || classPreview.boda;
 
             const vista = document.createElement('div');
             vista.className = 'Catalago_Vista';
@@ -106,42 +134,20 @@ async function cargarCatalogo(){
 
             //Construir la tarjeta completa
             tarjeta.append(preview, informacion);
-            contenedor.appendChild(tarjeta);
-
-            //Activar animacion fade-in para la tarjeta nueva
-            observer.observe(tarjeta);
+            tarjetas.appendChild(tarjeta);
         });
-    }catch(error){
-        console.error('Error al cargar el catalogo:', error);
-        contenedor.textContent = 'No fue posible cargar el catalago. Intente nuevamente...';
+
+        contenedor.replaceChildren(tarjetas);
+        catalogoCargado = true;
+        aplicarFiltro(filtros.find(boton => boton.classList.contains('active')));
+    } catch (error) {
+        console.error('Error al cargar el catálogo:', error);
+        estadoCatalogo.textContent = 'No se pudo cargar el catálogo. Recarga la página para volver a intentarlo.';
     }
 }
 
-//Ejecutar cuando HTML ya este disponible
-cargarCatalogo();
-
-//---------------------------------------
-// Filtro de catalago
-//---------------------------------------
-function filterCatalog(cat, btn){
-
-  // Cambiar el boton activo
-  document.querySelectorAll('.filter-btn').forEach(b => {
-    b.classList.remove('active');
-  });
-
-  btn.classList.add('active');
-
-  // Filtrar los elementos del catalogo
-  const items = document.querySelectorAll('.Catalago_Item');
-
-  items.forEach(item => {
-    const category = item.dataset.cat;
-
-    if(cat === 'all' || category === cat){
-      item.style.display = 'block';
-    } else{
-        item.style.display = 'none';
-      }
-  });
+for (const boton of filtros) {
+    boton.addEventListener('click', () => aplicarFiltro(boton));
 }
+aplicarFiltro(filtros.find(boton => boton.dataset.categoria === categoriaInicial) || filtros[0]);
+cargarCatalogo();

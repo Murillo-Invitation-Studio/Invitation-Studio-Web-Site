@@ -7,9 +7,8 @@
 .Divisor_largo_Bronce,
 .Divisor_largo_Plata,
 .Divisor_largo_Oro{
-    width: 90%;
     height: 5px;
-    margin: 0.5rem 0 1.5rem 4rem;
+    margin: 0.5rem clamp(1rem, 5vw, 4rem) 1.5rem;
 }
 
 .Divisor_largo_Basico{
@@ -119,15 +118,21 @@
 //-----------------------------
 // Animacion de texto
 //-----------------------------
-.fade-in{
-  opacity: 0;
-  transform: translateY(24px);
+.fade-in {
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.fade-in.visible{
-  opacity: 1;
-  transform: translateY(0);
+.fade-in.animacion-pendiente:not(:focus-within) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .fade-in-delay-1{ transition-delay: 0.1s; }
@@ -137,7 +142,7 @@
 
 .Imagen_Paquete{
   width: 100%;
-  height: 100%;
+  height: auto;
   max-width: 250px;
   margin: 10px auto;
   border-radius: 10%;

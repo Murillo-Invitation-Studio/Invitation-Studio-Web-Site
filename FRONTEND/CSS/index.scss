@@ -11,10 +11,9 @@ body{
   color: $color-negro;
   font-weight: 300;
   line-height: 1.7;
-  overflow-x: hidden;
   margin: 0;
 
-  ::before{
+  &::before{
     content: '';
     position: fixed;
     inset: 0;
@@ -131,7 +130,7 @@ header{
 
     .Titulo{
       font-family: $font-titulos;
-      font-size: clamp(5rem, 3vw, 5rem);
+      font-size: clamp(2.5rem, 5.5vw, 5rem);
       font-weight: 300;
       line-height: 1.1;
       margin-bottom: 0;
@@ -225,7 +224,7 @@ header{
   .Contenido_Boda{
     .Titulo{
       font-family: $font-titulos;
-      font-size: clamp(5rem, 3vw, 5rem);
+      font-size: clamp(2.5rem, 5.5vw, 5rem);
       font-weight: 300;
       line-height: 1.1;
       margin-bottom: 0;
@@ -309,7 +308,7 @@ header{
 
   .Subtitulo_Eventos{
     font-family: $font-titulos;
-    font-size: clamp(3rem, 3vw, 1.5rem);
+    font-size: clamp(1.75rem, 4vw, 3rem);
     font-weight: 200;
     margin: 0 0 0 4rem;
     padding: 0.5rem 0 0 0;
@@ -352,7 +351,7 @@ header{
       display: flex;
       flex-direction: column;
 
-      ::before{
+      &::before{
         content: '';
         position: absolute;
         bottom: 0; left: 0; right: 0;
@@ -506,7 +505,7 @@ header{
 
     .Subtitulo_Catalago{
       font-family: $font-titulos;
-      font-size: clamp(3rem, 3vw, 1.5rem);
+      font-size: clamp(1.75rem, 4vw, 3rem);
       font-weight: 200;
       margin: 0 0 -4rem 4rem;
       padding: 0.5rem 0 0 0;
@@ -725,7 +724,7 @@ header{
   overflow: hidden;
   margin: 4rem 0 0 0;
 
-  ::before{
+  &::before{
     content: '"';
     position: absolute;
     top: -1rem; left: 3rem;
@@ -762,7 +761,7 @@ header{
 
     .Porque_Subtitulo{
       font-family: $font-titulos;
-      font-size: clamp(3rem, 3vw, 1.5rem);
+      font-size: clamp(1.75rem, 4vw, 3rem);
       font-weight: 200;
       margin: -1rem 0 -4rem 4rem;
       padding: 0.5rem 0 0 0;
@@ -1063,7 +1062,6 @@ header{
         outline: none;
         transition: border-color 0.25s;
         resize: vertical;
-        appearance: none;
 
         box-sizing: border-box;
       }
@@ -1166,5 +1164,135 @@ footer{
   .Pie_de_Pagina_Copia{
     font-size: 0.78rem;
     color: rgba(250,247,242,0.3);
+  }
+}
+
+/* Ajustes de navegación y distribución para pantallas estrechas. */
+header nav ul,
+footer .Pie_de_Pagina_Lista {
+  flex-wrap: wrap;
+  padding-inline-start: 0;
+}
+
+footer .Pie_de_Pagina_Lista a {
+  color: inherit;
+}
+
+#Eventos .Eventos_Grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+#Catalago {
+  margin-inline: auto;
+}
+
+#Catalago .Catalago_Grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+.Catalago_Estado {
+  margin-inline: clamp(1rem, 5vw, 4rem);
+}
+
+.Catalago_Estado:empty {
+  margin-block: 0;
+}
+
+#Contacto .Contacto_fila a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+  header nav ul {
+    justify-content: center;
+    gap: 0.5rem 1rem;
+  }
+
+  #Contacto .Contacto_Fondo {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #Home {
+    min-height: auto;
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  #Home .Contenido .BotonCS .BotonCatalago,
+  #Home .Contenido .BotonCS .BotonSolicitarCot {
+    box-sizing: border-box;
+    padding-inline: 0.75rem;
+  }
+
+  #Home_Boda {
+    min-height: auto;
+    margin-bottom: 2rem;
+    padding: 1.5rem 1rem;
+  }
+
+  #Home_Boda .Contenido_Boda .Titulo {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+  }
+
+  #Home .Contenido .Descripcion br,
+  #Home_Boda .Contenido_Boda .Titulo br {
+    display: none;
+  }
+
+  #Eventos .Titulo_Eventos,
+  #Eventos .Subtitulo_Eventos,
+  #Eventos .Descripcion_Eventos,
+  #Eventos .Divisor_corto,
+  #Eventos .Nombre_de_paquete,
+  #Catalago .Catalago_Cabecera > *,
+  #Porque_Elegirnos .Porque_Cabecera > * {
+    margin-inline: 1rem;
+  }
+
+  #Catalago .Catalago_Cabecera,
+  #Porque_Elegirnos .Porque_Cabecera {
+    gap: 1rem;
+    margin-block: 1.5rem;
+  }
+
+  #Catalago .Catalago_Cabecera > *,
+  #Porque_Elegirnos .Porque_Cabecera > * {
+    margin-block: 0;
+  }
+
+  #Eventos .Eventos_Grid,
+  #Catalago .Catalago_Grid {
+    padding-inline: 1rem;
+  }
+
+  .Cuadro_Paquete,
+  #Contacto .Contacto_Fondo {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 1rem;
+  }
+
+  #Proceso .Procesos_Pasos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+
+  #Proceso .Procesos_Pasos::before {
+    content: none;
+  }
+
+  #Proceso .Procesos_Pasos .Pasos {
+    padding-inline: 0;
+  }
+
+  footer .Pie_de_Pagina_Lista {
+    gap: 0.5rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #Proceso .Procesos_Pasos,
+  #Contacto .Contacto_Formulario .Formulario_Columna {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
