@@ -3,9 +3,8 @@
 .Divisor_largo_Bronce,
 .Divisor_largo_Plata,
 .Divisor_largo_Oro {
-  width: 90%;
   height: 5px;
-  margin: 0.5rem 0 1.5rem 4rem;
+  margin: 0.5rem clamp(1rem, 5vw, 4rem) 1.5rem;
 }
 
 .Divisor_largo_Basico {
@@ -106,14 +105,20 @@
 }
 
 .fade-in {
-  opacity: 0;
-  transform: translateY(24px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
+.fade-in.animacion-pendiente:not(:focus-within) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .fade-in-delay-1 {
@@ -134,7 +139,7 @@
 
 .Imagen_Paquete {
   width: 100%;
-  height: 100%;
+  height: auto;
   max-width: 250px;
   margin: 10px auto;
   border-radius: 10%;
@@ -148,9 +153,6 @@
 }
 
 @media (max-width: 768px) {
-  body {
-    overflow-x: hidden;
-  }
   header {
     padding: 0.75rem 1rem;
     flex-wrap: wrap;
@@ -209,7 +211,7 @@
     line-height: 1.2;
   }
   #Home .Contenido .SubTitulo {
-    font-size: clamp(1.3rem, 2vw, 1.2rem);
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
     margin-bottom: 1.5rem;
     line-height: 1.4;
   }
@@ -240,10 +242,9 @@ body {
   color: #000;
   font-weight: 300;
   line-height: 1.7;
-  overflow-x: hidden;
   margin: 0;
 }
-body ::before {
+body::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -339,7 +340,7 @@ header nav a:hover::after {
 }
 #Home .Contenido .Titulo {
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(5rem, 3vw, 5rem);
+  font-size: clamp(2.5rem, 5.5vw, 5rem);
   font-weight: 300;
   line-height: 1.1;
   margin-bottom: 0;
@@ -419,7 +420,7 @@ header nav a:hover::after {
 }
 #Home_Boda .Contenido_Boda .Titulo {
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(5rem, 3vw, 5rem);
+  font-size: clamp(2.5rem, 5.5vw, 5rem);
   font-weight: 300;
   line-height: 1.1;
   margin-bottom: 0;
@@ -492,7 +493,7 @@ header nav a:hover::after {
 }
 #Eventos .Subtitulo_Eventos {
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(3rem, 3vw, 1.5rem);
+  font-size: clamp(1.75rem, 4vw, 3rem);
   font-weight: 200;
   margin: 0 0 0 4rem;
   padding: 0.5rem 0 0 0;
@@ -531,7 +532,7 @@ header nav a:hover::after {
   display: flex;
   flex-direction: column;
 }
-#Eventos .Eventos_Grid .Evento_Card ::before {
+#Eventos .Eventos_Grid .Evento_Card::before {
   content: "";
   position: absolute;
   bottom: 0;
@@ -663,7 +664,7 @@ header nav a:hover::after {
 }
 #Catalago .Catalago_Cabecera .Subtitulo_Catalago {
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(3rem, 3vw, 1.5rem);
+  font-size: clamp(1.75rem, 4vw, 3rem);
   font-weight: 200;
   margin: 0 0 -4rem 4rem;
   padding: 0.5rem 0 0 0;
@@ -890,7 +891,7 @@ header nav a:hover::after {
   overflow: hidden;
   margin: 4rem 0 0 0;
 }
-#Porque_Elegirnos ::before {
+#Porque_Elegirnos::before {
   content: '"';
   position: absolute;
   top: -1rem;
@@ -925,7 +926,7 @@ header nav a:hover::after {
 }
 #Porque_Elegirnos .Porque_Cabecera .Porque_Subtitulo {
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(3rem, 3vw, 1.5rem);
+  font-size: clamp(1.75rem, 4vw, 3rem);
   font-weight: 200;
   margin: -1rem 0 -4rem 4rem;
   padding: 0.5rem 0 0 0;
@@ -1182,8 +1183,7 @@ header nav a:hover::after {
   resize: vertical;
   -webkit-appearance: none;
      -moz-appearance: none;
-          appearance: none;
-  box-sizing: border-box;
+        box-sizing: border-box;
 }
 #Contacto .Contacto_Formulario .Formulario_Grupo input:focus,
 #Contacto .Contacto_Formulario .Formulario_Grupo select:focus,
@@ -1267,4 +1267,134 @@ footer .Pie_de_Pagina_Divisor {
 footer .Pie_de_Pagina_Copia {
   font-size: 0.78rem;
   color: rgba(250, 247, 242, 0.3);
-}/*# sourceMappingURL=index.css.map */
+}
+
+/* Ajustes de navegación y distribución para pantallas estrechas. */
+header nav ul,
+footer .Pie_de_Pagina_Lista {
+  flex-wrap: wrap;
+  padding-inline-start: 0;
+}
+
+footer .Pie_de_Pagina_Lista a {
+  color: inherit;
+}
+
+#Eventos .Eventos_Grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+#Catalago {
+  margin-inline: auto;
+}
+
+#Catalago .Catalago_Grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+.Catalago_Estado {
+  margin-inline: clamp(1rem, 5vw, 4rem);
+}
+
+.Catalago_Estado:empty {
+  margin-block: 0;
+}
+
+#Contacto .Contacto_fila a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+  header nav ul {
+    justify-content: center;
+    gap: 0.5rem 1rem;
+  }
+
+  #Contacto .Contacto_Fondo {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #Home {
+    min-height: auto;
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  #Home .Contenido .BotonCS .BotonCatalago,
+  #Home .Contenido .BotonCS .BotonSolicitarCot {
+    box-sizing: border-box;
+    padding-inline: 0.75rem;
+  }
+
+  #Home_Boda {
+    min-height: auto;
+    margin-bottom: 2rem;
+    padding: 1.5rem 1rem;
+  }
+
+  #Home_Boda .Contenido_Boda .Titulo {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+  }
+
+  #Home .Contenido .Descripcion br,
+  #Home_Boda .Contenido_Boda .Titulo br {
+    display: none;
+  }
+
+  #Eventos .Titulo_Eventos,
+  #Eventos .Subtitulo_Eventos,
+  #Eventos .Descripcion_Eventos,
+  #Eventos .Divisor_corto,
+  #Eventos .Nombre_de_paquete,
+  #Catalago .Catalago_Cabecera > *,
+  #Porque_Elegirnos .Porque_Cabecera > * {
+    margin-inline: 1rem;
+  }
+
+  #Catalago .Catalago_Cabecera,
+  #Porque_Elegirnos .Porque_Cabecera {
+    gap: 1rem;
+    margin-block: 1.5rem;
+  }
+
+  #Catalago .Catalago_Cabecera > *,
+  #Porque_Elegirnos .Porque_Cabecera > * {
+    margin-block: 0;
+  }
+
+  #Eventos .Eventos_Grid,
+  #Catalago .Catalago_Grid {
+    padding-inline: 1rem;
+  }
+
+  .Cuadro_Paquete,
+  #Contacto .Contacto_Fondo {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 1rem;
+  }
+
+  #Proceso .Procesos_Pasos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+
+  #Proceso .Procesos_Pasos::before {
+    content: none;
+  }
+
+  #Proceso .Procesos_Pasos .Pasos {
+    padding-inline: 0;
+  }
+
+  footer .Pie_de_Pagina_Lista {
+    gap: 0.5rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #Proceso .Procesos_Pasos,
+  #Contacto .Contacto_Formulario .Formulario_Columna {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

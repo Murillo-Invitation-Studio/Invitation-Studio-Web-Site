@@ -5,9 +5,9 @@
         <title>Murillo Invitation Studio</title>
 
         <!-- Estilos CSS y Scripts JS -->
-        <link rel="stylesheet" href="/FRONTEND/CSS/index.css">
-        <script src="/FRONTEND/JS/index.js" defer></script>
-        <script src="/FRONTEND/JS/catalog.js" defer></script>
+        <link rel="stylesheet" href="CSS/index.css">
+        <script src="JS/index.js" defer></script>
+        <script src="JS/catalog.js" defer></script>
     
         <!-- Meta Tags -->
         <meta charset="utf-8"/>
@@ -24,16 +24,16 @@
         <!-- Header de navegacion -->
         <header>
             <!-- Nombre de la empresa -->
-            <div class="NombreEmpresa">Murillo <span> Invitation </span> Studio</div>
+            <a class="NombreEmpresa" href="#Home">Murillo <span> Invitation </span> Studio</a>
 
             <!-- Navegacion -->
             <nav>
                 <ul>
-                    <li><a href="/FRONTEND/Pages/wedding.html">Bodas</a></li>
-                    <li><a href="/FRONTEND/Pages/xvyears.html">XV Años</a></li>
-                    <li><a href="/FRONTEND/Pages/christening.html">Bautizos</a></li>
-                    <li><a href="/FRONTEND/Pages/birthday.html">Cumpleaños</a></li>
-                    <li><a href="/FRONTEND/Pages/graduations.html">Graduaciones</a></li>
+                    <li><a href="Pages/wedding.html">Bodas</a></li>
+                    <li><a href="index.html?categoria=xv#Catalago">XV Años</a></li>
+                    <li><a href="index.html?categoria=bautizo#Catalago">Bautizos</a></li>
+                    <li><a href="index.html?categoria=cumpleaños#Catalago">Cumpleaños</a></li>
+                    <li><a href="index.html?categoria=graduacion#Catalago">Graduaciones</a></li>
                 </ul>
             </nav>
         </header>
@@ -77,7 +77,7 @@
                     <h3 class="Evento_Nombre">Bodas</h3>
                     <p class="Evento_Descripcion">Invitaciones de boda elegantes y personalizadas</p>
 
-                    <a class="Ver_Invitaciones" href="/FRONTEND/Pages/wedding.html">
+                    <a class="Ver_Invitaciones" href="Pages/wedding.html">
                         Ver Invitaciones
                     </a>
                 </div>
@@ -89,7 +89,7 @@
                     <h3 class="Evento_Nombre">XV Años</h3>
                     <p class="Evento_Descripcion">Celebra tu quinceañera con una invitación que sea tan especial como tú. Floral, glamour o temática personalizada.</p>
                     
-                    <a class="Ver_Invitaciones" href="/FRONTEND/Pages/xvyears.html">
+                    <a class="Ver_Invitaciones" href="index.html?categoria=xv#Catalago">
                         Ver Invitaciones
                     </a>
                 </div>
@@ -101,7 +101,7 @@
                     <h3 class="Evento_Nombre">Cumpleaños</h3>
                     <p class="Evento_Descripcion">Invitaciones de cumpleaños creativas y divertidas para todas las edades.</p>
                     
-                    <a class="Ver_Invitaciones" href="/FRONTEND/Pages/birthday.html">
+                    <a class="Ver_Invitaciones" href="index.html?categoria=cumpleaños#Catalago">
                         Ver Invitaciones
                     </a>
                 </div>
@@ -113,7 +113,7 @@
                     <h3 class="Evento_Nombre">Fiestas y Celebraciones</h3>
                     <p class="Evento_Descripcion">Invitaciones para todo tipo de fiestas y celebraciones, desde reuniones familiares hasta eventos corporativos.</p>
                 
-                    <a class="Ver_Invitaciones" href="/FRONTEND/Pages/party.html">
+                    <a class="Ver_Invitaciones" href="index.html?categoria=fiesta#Catalago">
                         Ver Invitaciones
                     </a>
                 </div>
@@ -125,7 +125,7 @@
                     <h3 class="Evento_Nombre">Eventos Corporativos</h3>
                     <p class="Evento_Descripcion">Comunicaciones formales y profesionales para lanzamientos, conferencias, cenas de empresa y más.</p>
                 
-                    <a class="Ver_Invitaciones" href="/FRONTEND/Pages/corporate.html">
+                    <a class="Ver_Invitaciones" href="index.html?categoria=corporativo#Catalago">
                         Ver Invitaciones
                     </a>
                 </div>
@@ -137,7 +137,7 @@
                     <h3 class="Evento_Nombre">Bautizos y primeras comuniones</h3>
                     <p class="Evento_Descripcion">Diseños tiernos y espirituales para los sacramentos más importantes de la vida de tus pequeños.</p>
                 
-                    <a class="Ver_Invitaciones" href="/FRONTEND/Pages/christening.html">
+                    <a class="Ver_Invitaciones" href="index.html?categoria=bautizo#Catalago">
                         Ver Invitaciones
                     </a>
                 </div>
@@ -149,7 +149,7 @@
                     <h3 class="Evento_Nombre">Graduaciones</h3>
                     <p class="Evento_Descripcion">Celebra el logro académico con invitaciones que transmiten orgullo y emoción. Tradicionales o con un toque moderno.</p>
                 
-                    <a class="Ver_Invitaciones" href="/FRONTEND/Pages/graduations.html">
+                    <a class="Ver_Invitaciones" href="index.html?categoria=graduacion#Catalago">
                         Ver Invitaciones
                     </a>
                 </div>
@@ -168,17 +168,19 @@
                 Cada invitacion es un punto de partida. Lo personalizamos con tus colores, textos y fotos.</p>
 
                 <div class="Catalago_Filtro">
-                    <button class="filter-btn active" onclick="filterCatalog('all', this)">Todos</button>
-                    <button class="filter-btn" onclick="filterCatalog('boda', this)">Bodas</button>
-                    <button class="filter-btn" onclick="filterCatalog('xv', this)">XV Años</button>
-                    <button class="filter-btn" onclick="filterCatalog('cumpleaños', this)">Cumpleaños</button>
-                    <button class="filter-btn" onclick="filterCatalog('fiesta', this)">Fiestas</button>
-                    <button class="filter-btn" onclick="filterCatalog('bautizo', this)">Bautizo</button>
-                    <button class="filter-btn" onclick="filterCatalog('graduacion', this)">Graduaciones</button>
-                    <button class="filter-btn" onclick="filterCatalog('corporativo', this)">Corporativo</button>
+                    <button class="filter-btn active" type="button" data-categoria="all" aria-pressed="true" aria-controls="Catalago_Grid">Todos</button>
+                    <button class="filter-btn" type="button" data-categoria="boda" aria-pressed="false" aria-controls="Catalago_Grid">Bodas</button>
+                    <button class="filter-btn" type="button" data-categoria="xv" aria-pressed="false" aria-controls="Catalago_Grid">XV Años</button>
+                    <button class="filter-btn" type="button" data-categoria="cumpleaños" aria-pressed="false" aria-controls="Catalago_Grid">Cumpleaños</button>
+                    <button class="filter-btn" type="button" data-categoria="fiesta" aria-pressed="false" aria-controls="Catalago_Grid">Fiestas</button>
+                    <button class="filter-btn" type="button" data-categoria="bautizo" aria-pressed="false" aria-controls="Catalago_Grid">Bautizo</button>
+                    <button class="filter-btn" type="button" data-categoria="graduacion" aria-pressed="false" aria-controls="Catalago_Grid">Graduaciones</button>
+                    <button class="filter-btn" type="button" data-categoria="corporativo" aria-pressed="false" aria-controls="Catalago_Grid">Corporativo</button>
                 </div>
             </div>
 
+            <p class="Catalago_Estado" id="Catalago_Estado" role="status"></p>
+            <noscript><p class="Catalago_Estado">Activa JavaScript para ver el catálogo.</p></noscript>
             <div class="Catalago_Grid" id="Catalago_Grid">
                 <!-- Tarjetas generados por catalog.js -->
             </div>
@@ -274,7 +276,7 @@
                             <div class="Contacto_Icono">📱</div>
                             <div>
                                 <h3>Whatsapp</h3>
-                                <a href="https://wa.me/523317639919" target="_blank">+52 33 1763 9919</a>
+                                <a id="Contacto_WhatsApp" href="https://wa.me/523317639919" target="_blank" rel="noopener noreferrer">+52 33 1763 9919</a>
                                 <p>Lun–Sáb · 9am – 8pm</p>
                             </div>
                         </div>
@@ -282,7 +284,7 @@
                         <div class="Contacto_fila fade-in">
                             <div class="Contacto_Icono">📧</div>
                             <div>
-                                <h3>Correo Electronico</h3>
+                                <h3>Correo electrónico</h3>
                                 <a href="mailto:invitacionesdigitalesmuri@gmail.com">invitacionesdigitalesmuri@gmail.com</a>
                             </div>
                         </div>
@@ -290,72 +292,74 @@
                         <div class="Contacto_fila fade-in">
                             <div class="Contacto_Icono">📸</div>
                             <div>
-                                <h3>Instragam</h3>
-                                <a href="https://instagram.com/murillo_invitation_studio" target="_blank">@murillo_invitation_studio</a>
+                                <h3>Instagram</h3>
+                                <a href="https://instagram.com/murillo_invitation_studio" target="_blank" rel="noopener noreferrer">@murillo_invitation_studio</a>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="Contacto_Formulario fade-in">
-                    <h3>Solicita tu cotizacion</h3>
-                    <p>Cuentanos sobre tu evento y te responderemos a la brevedad</p>
+                <form class="Contacto_Formulario fade-in" id="Cotizacion">
+                    <h3>Solicita tu cotización</h3>
+                    <p>Cuéntanos sobre tu evento y te responderemos a la brevedad</p>
 
                     <div class="Formulario_Columna">
                         <div class="Formulario_Grupo">
-                            <label>Nombre</label>
-                            <input placeholder="Tu nombre" type="text"/>
+                            <label for="nombre">Nombre</label>
+                            <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre"/>
                         </div>
 
                         <div class="Formulario_Grupo">
-                            <label>Whatsapp / Telefono</label>
-                            <input placeholder="+52 33..." type="text"/>
+                            <label for="telefono">WhatsApp / Teléfono</label>
+                            <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+52 33..."/>
                         </div>
                     </div>
 
                     <div class="Formulario_Grupo">
-                        <label>Tipo de evento</label>
+                        <label for="evento">Tipo de evento</label>
                             
-                        <select>
+                        <select id="evento" name="evento">
                             <option disabled="" selected="" value="">Selecciona el tipo de evento</option>
                             <option>Boda</option>
+                            <option>Fiesta</option>
                             <option>XV Años</option>
                             <option>Cumpleaños</option>
                             <option>Corporativo</option>
                             <option>Bautizo</option>
-                            <option>Primera Comunion</option>
-                            <option>Graduacion</option>
+                            <option>Primera Comunión</option>
+                            <option>Graduación</option>
                             <option>Otros</option>
                         </select>
                     </div>
 
                     <div class="Formulario_Columna">
                         <div class="Formulario_Grupo">
-                            <label>Fecha del evento</label>
-                            <input type="date"/>
+                            <label for="fecha">Fecha del evento</label>
+                            <input id="fecha" name="fecha" type="date"/>
                         </div>
 
                         <div class="Formulario_Grupo">
-                            <label>Presupuesto aproximado</label>
-                            <select>
+                            <label for="presupuesto">Presupuesto aproximado</label>
+                            <select id="presupuesto" name="presupuesto">
                                 <option disabled="" selected="" value="">Rango</option>
                                 <option>Menos de $500</option>
                                 <option>$500 - $1,000</option>
                                 <option>$1,000 - $2,000</option>
-                                <option>Mas de $2,000</option>
+                                <option>Más de $2,000</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="Formulario_Grupo">
-                        <label>Cuentanos mas</label>
-                        <textarea placeholder="Describe tu idea, tema, colores, número de invitados..."></textarea>
+                        <label for="mensaje">Cuéntanos más</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Describe tu idea, tema, colores, número de invitados..."></textarea>
                     </div>
 
-                    <button class="Boton_Whatsapp" onclick="enviarWhatsApp()">
-                        Enviar por WhatsApp
+                    <button class="Boton_Whatsapp" type="submit" disabled>
+                        Continuar en WhatsApp
                     </button>
-                </div>
+                    <noscript><p>Usa el enlace de WhatsApp en la información de contacto para solicitar tu cotización.</p></noscript>
+                </form>
             </div>
         </section>
 
@@ -375,7 +379,7 @@
         </footer>
 
         <!-- Boton de whatsapp flotante -->
-        <a aria-label="Contactar por WhatsApp" class="Boton_Whats_flotante" href="https://wa.me/523317639919" target="_blank">
+        <a aria-label="Contactar por WhatsApp" class="Boton_Whats_flotante" href="https://wa.me/523317639919" target="_blank" rel="noopener noreferrer">
             <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
             </svg>

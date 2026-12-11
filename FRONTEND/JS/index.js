@@ -1,60 +1,53 @@
-//---------------------------------------
-// Animaciones fade-in al hacer scroll
-//---------------------------------------
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting){
-      e.target.classList.add('visible');
-      observer.unobserve(e.target);
-    }
+// Animar únicamente cuando el navegador puede observar la visibilidad.
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) {
+        target.classList.remove('animacion-pendiente');
+        observer.unobserve(target);
+      }
+    });
   });
-},{ threshold: 0.12 });
 
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-//---------------------------------------
-// Enviar por WhatsApp
-//---------------------------------------
-function enviarWhatsApp(){
-  const nombre = document.querySelector('input[type="text"]').value || 'Sin nombre';
-  const tel = document.querySelector('input[type="tel"]').value || 'No indicado';
-  const evento = document.querySelector('select').value || 'No seleccionado';
-  const fecha = document.querySelector('input[type="date"]').value || 'No indicada';
-  const mensaje = document.querySelector('textarea').value || 'Sin mensaje';
-
-  const texto = encodeURIComponent(
-    `Hola! Solicito una cotización:\n\n` +
-    `👤 Nombre: ${nombre}\n` +
-    `📱 Teléfono: ${tel}\n` +
-    `🎉 Evento: ${evento}\n` +
-    `📅 Fecha: ${fecha}\n` +
-    `💬 Detalles: ${mensaje}`
-  );
-
-  window.open(`https://wa.me/523320361024?text=${texto}`, '_blank');
+  document.querySelectorAll('.fade-in').forEach(element => {
+    element.classList.add('animacion-pendiente');
+    observer.observe(element);
+  });
 }
 
-//---------------------------------------
-// Resaltar navegación activa al hacer scroll
-//---------------------------------------
-const sections = document.querySelectorAll('section[id]');
+const formulario = document.querySelector('#Cotizacion');
+const contactoWhatsApp = document.querySelector('#Contacto_WhatsApp');
 
-window.addEventListener('scroll', () => {
-  const scrollY = window.scrollY + 100;
+if (formulario && contactoWhatsApp) {
+  const parametros = new URLSearchParams(window.location.search);
+  if (parametros.get('evento') === 'boda') {
+    formulario.elements.namedItem('evento').value = 'Boda';
+  }
 
-  sections.forEach(sec => {
-    const top = sec.offsetTop;
-    const bottom = top + sec.offsetHeight;
-    const id = sec.getAttribute('id');
+  formulario.querySelector('button[type=submit]').disabled = false;
+  formulario.addEventListener('submit', event => {
+    event.preventDefault();
 
-    const link = document.querySelector(`nav a[href="#${id}"]`);
+    const campos = new FormData(formulario);
+    const nombre = campos.get('nombre').trim() || 'Sin nombre';
+    const telefono = campos.get('telefono').trim() || 'No indicado';
+    const tipo = campos.get('evento') || 'No seleccionado';
+    const fecha = campos.get('fecha') || 'No indicada';
+    const presupuesto = campos.get('presupuesto') || 'No indicado';
+    const mensaje = campos.get('mensaje').trim() || 'Sin mensaje';
 
-    if(link){
-      if(scrollY >= top && scrollY < bottom){
-        link.style.color = 'var(--gold-dark)';
-      }else{
-        link.style.color = '';
-      }
-    }
+    const destino = new URL(contactoWhatsApp.href);
+    destino.searchParams.set('text', [
+      '¡Hola! Solicito una cotización.',
+      '',
+      `Nombre: ${nombre}`,
+      `Teléfono: ${telefono}`,
+      `Evento: ${tipo}`,
+      `Fecha: ${fecha}`,
+      `Presupuesto: ${presupuesto}`,
+      `Detalles: ${mensaje}`
+    ].join('\n'));
+
+    window.open(destino.href, '_blank', 'noopener,noreferrer');
   });
-});
+}
