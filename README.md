@@ -1,6 +1,6 @@
 # Murillo Invitation Studio
 
-Pagina web oficial de Murillo Invitation Studio, dedicada al diseño y desarollo de invitaciones digitales interactivas y personalizadas para eventos sociales
+Pagina web oficial de Murillo Invitation Studio, dedicada al diseño y desarollo de invitaciones digitales interactivas y personalizadas para eventos sociales.
 
 ## Estado del proyecto
 
@@ -8,27 +8,27 @@ Pagina web oficial de Murillo Invitation Studio, dedicada al diseño y desarollo
 
 ## Objetivo
 
-Ofrecer una experiencia digital atractiva, elegante y accesible que permita a los clientes compartir sus eventos especiales mediante invitaciones digitales personalizadas
+Ofrecer una experiencia digital atractiva, elegante y accesible que permita a los clientes compartir sus eventos especiales mediante invitaciones digitales personalizadas.
 
 ## Tipos de invitaciones
 
-- Bodas
-- XV Años
-- Cumpleaños
-- Bautizos
-- Graduaciones
+- Bodas.
+- XV Años.
+- Cumpleaños.
+- Bautizos.
+- Graduaciones.
 
 ## Tecnologias
 
-- HTML5
-- SCSS
-- Javascript
+- HTML5.
+- SCSS.
+- Javascript.
 
 ## Autor
 
-Murillo Invitation Studio
+Murillo Invitation Studio.
 
 ## Derechos de autor
 
-© Jesus Angel Murillo Gonzalez
+© Jesus Angel Murillo Gonzalez.
 Todos los derechos reservados.
