@@ -1,12 +1,388 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="refresh" content="0; url=FRONTEND/">
-    <title>Murillo Invitation Studio</title>
-</head>
-<body>
-    <a href="FRONTEND/">Entrar a Murillo Invitation Studio</a>
-</body>
+    <head>
+        <!-- Titulo Pagina Web -->
+        <title>Murillo Invitation Studio</title>
+
+        <!-- Estilos CSS y Scripts JS -->
+        <link rel="stylesheet" href="CSS/index.css">
+        <script src="JS/index.js" defer></script>
+        <script src="JS/catalog.js" defer></script>
+    
+        <!-- Meta Tags -->
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+        <meta content="es_MX" property="og:locale"/>
+        <meta content="Murillo Invitation Studio — Invitaciones digitales únicas para tus eventos más especiales." name="description"/>
+        
+        <!-- Fuentes de Google -->
+        <link href="https://fonts.googleapis.com" rel="preconnect"/>
+        <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+    </head>
+    <body>
+        <!-- Header de navegacion -->
+        <header>
+            <!-- Nombre de la empresa -->
+            <a class="NombreEmpresa" href="#Home">Murillo <span> Invitation </span> Studio</a>
+
+            <!-- Navegacion -->
+            <nav>
+                <ul>
+                    <li><a href="Pages/wedding.html">Bodas</a></li>
+                    <li><a href="index.html?categoria=xv#Catalago">XV Años</a></li>
+                    <li><a href="index.html?categoria=bautizo#Catalago">Bautizos</a></li>
+                    <li><a href="index.html?categoria=cumpleaños#Catalago">Cumpleaños</a></li>
+                    <li><a href="index.html?categoria=graduacion#Catalago">Graduaciones</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Contenido Principal / Home -->
+        <section id="Home">
+
+            <div class="Contenido">
+                <div class="TagContenido">
+                    <h1 class="Tag fade-in">Invitaciones Digitales · Diseño Personalizado</h1>
+                </div>
+
+                <h2 class="Titulo fade-in fade-in-delay-1">Cada evento merece <br/> una invitación especial e <em>única</em></h2>
+
+                <p class="SubTitulo fade-in fade-in-delay-2">Diseños exclusivos que cautivan desde el primer vistazo</p>
+                <p class="Descripcion fade-in fade-in-delay-3">Creamos invitaciones digitales personalizadas que reflejan la esencia de tu <br>
+                evento especial. Elegantes, memorables y listas para compartir.</p>
+
+                <div class="BotonCS fade-in fade-in-delay-4">
+                    <a class="BotonCatalago" href="#Catalago">Ver Catálogo</a>
+                    <a class="BotonSolicitarCot" href="#Cotizacion">Solicitar Cotización</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tipos de eventos -->
+        <section id="Eventos">
+            <h2 class="Titulo_Eventos fade-in">TIPOS DE EVENTOS</h2>
+            <h3 class="Subtitulo_Eventos">Para cada <em>ocasión especial</em> hay una <em>invitación especial</em></h3>
+
+            <div class="Divisor_corto fade-in"></div>
+
+            <p class="Descripcion_Eventos">Diseños invitaciones a la medida de cada celebracion.
+            <br>Descubre nuestra variedad de diseños para cada tipo de evento.</p>
+
+            <div class="Eventos_Grid">
+                <div class="Evento_Card fade-in">
+                    <span class="Evento_Num">01</span>
+                    <span class="Evento_Icono">💍</span>
+
+                    <h3 class="Evento_Nombre">Bodas</h3>
+                    <p class="Evento_Descripcion">Invitaciones de boda elegantes y personalizadas</p>
+
+                    <a class="Ver_Invitaciones" href="Pages/wedding.html">
+                        Ver Invitaciones
+                    </a>
+                </div>
+
+                <div class="Evento_Card fade-in">
+                    <span class="Evento_Num">02</span>
+                    <span class="Evento_Icono">🌸</span>
+
+                    <h3 class="Evento_Nombre">XV Años</h3>
+                    <p class="Evento_Descripcion">Celebra tu quinceañera con una invitación que sea tan especial como tú. Floral, glamour o temática personalizada.</p>
+                    
+                    <a class="Ver_Invitaciones" href="index.html?categoria=xv#Catalago">
+                        Ver Invitaciones
+                    </a>
+                </div>
+
+                <div class="Evento_Card fade-in">
+                    <span class="Evento_Num">03</span>
+                    <span class="Evento_Icono">🎂</span>
+
+                    <h3 class="Evento_Nombre">Cumpleaños</h3>
+                    <p class="Evento_Descripcion">Invitaciones de cumpleaños creativas y divertidas para todas las edades.</p>
+                    
+                    <a class="Ver_Invitaciones" href="index.html?categoria=cumpleaños#Catalago">
+                        Ver Invitaciones
+                    </a>
+                </div>
+
+                <div class="Evento_Card fade-in">
+                    <span class="Evento_Num">04</span>
+                    <span class="Evento_Icono">🎉</span>
+
+                    <h3 class="Evento_Nombre">Fiestas y Celebraciones</h3>
+                    <p class="Evento_Descripcion">Invitaciones para todo tipo de fiestas y celebraciones, desde reuniones familiares hasta eventos corporativos.</p>
+                
+                    <a class="Ver_Invitaciones" href="index.html?categoria=fiesta#Catalago">
+                        Ver Invitaciones
+                    </a>
+                </div>
+
+                <div class="Evento_Card fade-in">
+                    <span class="Evento_Num">05</span>
+                    <span class="Evento_Icono">🏢</span>
+
+                    <h3 class="Evento_Nombre">Eventos Corporativos</h3>
+                    <p class="Evento_Descripcion">Comunicaciones formales y profesionales para lanzamientos, conferencias, cenas de empresa y más.</p>
+                
+                    <a class="Ver_Invitaciones" href="index.html?categoria=corporativo#Catalago">
+                        Ver Invitaciones
+                    </a>
+                </div>
+
+                <div class="Evento_Card fade-in">
+                    <span class="Evento_Num">06</span>
+                    <span class="Evento_Icono">🕊️</span>
+
+                    <h3 class="Evento_Nombre">Bautizos y primeras comuniones</h3>
+                    <p class="Evento_Descripcion">Diseños tiernos y espirituales para los sacramentos más importantes de la vida de tus pequeños.</p>
+                
+                    <a class="Ver_Invitaciones" href="index.html?categoria=bautizo#Catalago">
+                        Ver Invitaciones
+                    </a>
+                </div>
+
+                <div class="Evento_Card fade-in">
+                    <span class="Evento_Num">07</span>
+                    <span class="Evento_Icono">🎓</span>
+
+                    <h3 class="Evento_Nombre">Graduaciones</h3>
+                    <p class="Evento_Descripcion">Celebra el logro académico con invitaciones que transmiten orgullo y emoción. Tradicionales o con un toque moderno.</p>
+                
+                    <a class="Ver_Invitaciones" href="index.html?categoria=graduacion#Catalago">
+                        Ver Invitaciones
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalago -->
+        <section id="Catalago">
+            <div class="Catalago_Cabecera">
+                <h2 class="Titulo_Catalago fade-in">CATÁLOGO</h2>
+                <h3 class="Subtitulo_Catalago fade-in">Nuestros <em>diseños</em></h3>
+
+                <div class="Divisor_corto fade-in"></div>
+
+                <p class="Descripcion_Catalago fade-in">Cada diseño es único y personalizable, asegurando que tu invitación sea tan especial como tu evento. <br>
+                Cada invitacion es un punto de partida. Lo personalizamos con tus colores, textos y fotos.</p>
+
+                <div class="Catalago_Filtro">
+                    <button class="filter-btn active" type="button" data-categoria="all" aria-pressed="true" aria-controls="Catalago_Grid">Todos</button>
+                    <button class="filter-btn" type="button" data-categoria="boda" aria-pressed="false" aria-controls="Catalago_Grid">Bodas</button>
+                    <button class="filter-btn" type="button" data-categoria="xv" aria-pressed="false" aria-controls="Catalago_Grid">XV Años</button>
+                    <button class="filter-btn" type="button" data-categoria="cumpleaños" aria-pressed="false" aria-controls="Catalago_Grid">Cumpleaños</button>
+                    <button class="filter-btn" type="button" data-categoria="fiesta" aria-pressed="false" aria-controls="Catalago_Grid">Fiestas</button>
+                    <button class="filter-btn" type="button" data-categoria="bautizo" aria-pressed="false" aria-controls="Catalago_Grid">Bautizo</button>
+                    <button class="filter-btn" type="button" data-categoria="graduacion" aria-pressed="false" aria-controls="Catalago_Grid">Graduaciones</button>
+                    <button class="filter-btn" type="button" data-categoria="corporativo" aria-pressed="false" aria-controls="Catalago_Grid">Corporativo</button>
+                </div>
+            </div>
+
+            <p class="Catalago_Estado" id="Catalago_Estado" role="status"></p>
+            <noscript><p class="Catalago_Estado">Activa JavaScript para ver el catálogo.</p></noscript>
+            <div class="Catalago_Grid" id="Catalago_Grid">
+                <!-- Tarjetas generados por catalog.js -->
+            </div>
+        </section>
+
+        <!-- Porque elegirnos? -->
+        <section id="Porque_Elegirnos"> 
+            <div class="Porque_Cabecera">
+                <h2 class="Porque_Titulo fade-in">¿POR QUE ELEGIRNOS?</h2>
+                <h3 class="Porque_Subtitulo fade-in">Calidad y <em>pasion</em> en cada detalle</h3>
+                <div class="Divisor_corto fade-in"></div>
+
+                <div class="Porque_Grid">
+                    <div class="Porque_Item">
+                        <span class="Porque_Num">01</span>
+                        <div>  
+                            <h3 class="Num_Titulo">Diseño 100% personalizado</h3>
+                            <p class="Num_Descripcion">Cada invitación se crea desde cero pensando en ti y en la esencia de tu evento.</p>
+                        </div>
+                    </div>
+
+                    <div class="Porque_Item">
+                        <span class="Porque_Num">02</span>
+                        <div>  
+                            <h3 class="Num_Titulo">Entrega rapida y segura</h3>
+                            <p class="Num_Descripcion">Sabemos que el tiempo es valioso. Una vez aprobado el diseño, tu invitación estará lista para compartir muy rápido...</p>
+                        </div>
+                    </div>
+
+                    <div class="Porque_Item">
+                        <span class="Porque_Num">03</span>
+                        <div>  
+                            <h3 class="Num_Titulo">Revisiones incluidas</h3>
+                            <p class="Num_Descripcion">Hacemos los ajustes que necesites para que el diseño sea de tu agrado. Tu satisfacción es nuestra prioridad.</p>
+                        </div>
+                    </div>
+
+                    <div class="Porque_Item">
+                        <span class="Porque_Num">04</span>
+                        <div>  
+                            <h3 class="Num_Titulo">Formatos para todos los canales</h3>
+                            <p class="Num_Descripcion">Entregamos en formato para WhatsApp, Instagram, correo electrónico y más. Compatibles con cualquier dispositivo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>    
+        </section>
+
+        <!-- Proceso de la invitacion -->
+        <section id="Proceso">      
+            <span class="Proceso_Titulo fade-in">¿COMO FUNCIONA?</span>
+            <h3 class="Proceso_Subtitulo fade-in">Proceso <em>simple</em> en 4 pasos</h3>
+
+            <div class="Procesos_Pasos">
+                <div class="Pasos fade-in">
+                    <div class="Paso_Num">01</div>
+                    <h3 class="Paso_Titulo">Contactanos</h3>
+                    <p class="Paso_Descripcion">Cuéntanos sobre tu evento, fecha, tema y cualquier idea que tengas en mente.</p>
+                </div>
+
+                <div class="Pasos fade-in">
+                    <div class="Paso_Num">02</div>
+                    <h3 class="Paso_Titulo">Cotizacion</h3>
+                    <p class="Paso_Descripcion">Te enviamos una propuesta personalizada con el precio y tiempo de entrega.</p>
+                </div>
+
+                <div class="Pasos fade-in">
+                    <div class="Paso_Num">03</div>
+                    <h3 class="Paso_Titulo">Diseño</h3>
+                    <p class="Paso_Descripcion">Creamos tu invitacion y la refinamos juntos con tus comentarios y ajustes.</p>
+                </div>
+
+                <div class="Pasos fade-in">
+                    <div class="Paso_Num">04</div>
+                    <h3 class="Paso_Titulo">Entrega</h3>
+                    <p class="Paso_Descripcion">Recibes tu invitacion lista en los formatos que necesitas para compartir.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto de la pagina -->
+        <section id="Contacto">
+            <div class="Contacto_Fondo">
+                <div>
+                    <span class="Contacto_Titulo fade-in">CONTACTO</span>
+                    <h3 class="Contacto_Subtitulo fade-in">Hablemos de tu <em>proximo evento</em></h3>
+                    <div class="Divisor_corto fade-in"></div>
+
+                    <p class="Contacto_Parrafo fade-in">Estamos listos para crear la invitación perfecta para ti. Escríbenos y con gusto te atendemos.</p>
+                
+                    <div class="Contacto_Info">
+                        <div class="Contacto_fila fade-in">
+                            <div class="Contacto_Icono">📱</div>
+                            <div>
+                                <h3>Whatsapp</h3>
+                                <a id="Contacto_WhatsApp" href="https://wa.me/523317639919" target="_blank" rel="noopener noreferrer">+52 33 1763 9919</a>
+                                <p>Lun–Sáb · 9am – 8pm</p>
+                            </div>
+                        </div>
+
+                        <div class="Contacto_fila fade-in">
+                            <div class="Contacto_Icono">📧</div>
+                            <div>
+                                <h3>Correo electrónico</h3>
+                                <a href="mailto:invitacionesdigitalesmuri@gmail.com">invitacionesdigitalesmuri@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="Contacto_fila fade-in">
+                            <div class="Contacto_Icono">📸</div>
+                            <div>
+                                <h3>Instagram</h3>
+                                <a href="https://instagram.com/murillo_invitation_studio" target="_blank" rel="noopener noreferrer">@murillo_invitation_studio</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="Contacto_Formulario fade-in" id="Cotizacion">
+                    <h3>Solicita tu cotización</h3>
+                    <p>Cuéntanos sobre tu evento y te responderemos a la brevedad</p>
+
+                    <div class="Formulario_Columna">
+                        <div class="Formulario_Grupo">
+                            <label for="nombre">Nombre</label>
+                            <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre"/>
+                        </div>
+
+                        <div class="Formulario_Grupo">
+                            <label for="telefono">WhatsApp / Teléfono</label>
+                            <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+52 33..."/>
+                        </div>
+                    </div>
+
+                    <div class="Formulario_Grupo">
+                        <label for="evento">Tipo de evento</label>
+                            
+                        <select id="evento" name="evento">
+                            <option disabled="" selected="" value="">Selecciona el tipo de evento</option>
+                            <option>Boda</option>
+                            <option>Fiesta</option>
+                            <option>XV Años</option>
+                            <option>Cumpleaños</option>
+                            <option>Corporativo</option>
+                            <option>Bautizo</option>
+                            <option>Primera Comunión</option>
+                            <option>Graduación</option>
+                            <option>Otros</option>
+                        </select>
+                    </div>
+
+                    <div class="Formulario_Columna">
+                        <div class="Formulario_Grupo">
+                            <label for="fecha">Fecha del evento</label>
+                            <input id="fecha" name="fecha" type="date"/>
+                        </div>
+
+                        <div class="Formulario_Grupo">
+                            <label for="presupuesto">Presupuesto aproximado</label>
+                            <select id="presupuesto" name="presupuesto">
+                                <option disabled="" selected="" value="">Rango</option>
+                                <option>Menos de $500</option>
+                                <option>$500 - $1,000</option>
+                                <option>$1,000 - $2,000</option>
+                                <option>Más de $2,000</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="Formulario_Grupo">
+                        <label for="mensaje">Cuéntanos más</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Describe tu idea, tema, colores, número de invitados..."></textarea>
+                    </div>
+
+                    <button class="Boton_Whatsapp" type="submit" disabled>
+                        Continuar en WhatsApp
+                    </button>
+                    <noscript><p>Usa el enlace de WhatsApp en la información de contacto para solicitar tu cotización.</p></noscript>
+                </form>
+            </div>
+        </section>
+
+        <!-- Pie de pagina -->
+        <footer>
+            <div class="Pie_de_Pagina_Logo">Murillo <em>Invitation</em> Studio</div>
+            <ul class="Pie_de_Pagina_Lista">
+                <li><a href="#Eventos">Eventos</a></li>
+                <li><a href="#Catalago">Catálogo</a></li>
+                <li><a href="#Porque_Elegirnos">Nosotros</a></li>
+                <li><a href="#Proceso">Proceso</a></li>
+                <li><a href="#Contacto">Contacto</a></li>
+            </ul>
+
+            <div class="Pie_de_Pagina_Divisor"></div>
+            <p class="Pie_de_Pagina_Copia">© 2025 Murillo Invitation Studio · Tlaquepaque, Jalisco, México · Todos los derechos reservados</p>
+        </footer>
+
+        <!-- Boton de whatsapp flotante -->
+        <a aria-label="Contactar por WhatsApp" class="Boton_Whats_flotante" href="https://wa.me/523317639919" target="_blank" rel="noopener noreferrer">
+            <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+            </svg>
+        </a>
+    </body>
 </html>
