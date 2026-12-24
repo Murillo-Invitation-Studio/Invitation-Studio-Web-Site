@@ -30,5 +30,5 @@ Murillo Invitation Studio.
 
 ## Derechos de autor
 
-© Jesus Angel Murillo Gonzalez.
+© Jesus Angel Murillo Gonzalez.  
 Todos los derechos reservados.
